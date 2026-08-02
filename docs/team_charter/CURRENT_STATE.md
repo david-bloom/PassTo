@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-02  
 **Updated By:** Claude  
-**Session Reference:** AI kit improvements consolidation (7 recommendations)  
+**Session Reference:** AI kit improvements — PR #18 merged to main  
 
 ---
 
@@ -11,7 +11,7 @@
 | Task ID | Title | Status | Owner | Next Action |
 |---|---|---|---|---|
 | TASK-0001 | Supabase schema implementation | Needs Claude Remediation | Claude | Awaiting Codex QA + David approval on DECISION-0011 before any migration |
-| AI-KIT-001 | AI operating kit improvements | In Progress | Claude | PR open on claude/ai-kit-improvements-planning-iw73qi; awaiting Codex QA |
+| AI-KIT-001 | AI operating kit improvements | Done | Claude | PR #18 merged to main; Codex QA waived by David |
 
 ---
 
@@ -39,22 +39,21 @@
 ## Next Recommended Actions by Role
 
 **David:**  
-- Review the AI kit improvements PR on branch `claude/ai-kit-improvements-planning-iw73qi`
 - Resolve DECISION-0011 to unblock TASK-0001 Supabase migration
 - Decide which DECISIONS_LOG.md file is canonical (flagged open issue)
 
 **Codex:**  
-- QA the AI kit improvements PR (TEAM_CHARTER.md v2.0, CURRENT_STATE_TEMPLATE.md, TASK_TEMPLATE.md updates, TASK_WORKFLOW.md updates, CLAUDE.md updates)
+- Retrospective QA of AI-KIT-001 changes (TEAM_CHARTER.md v2.0, CURRENT_STATE_TEMPLATE.md, TASK_TEMPLATE.md, TASK_WORKFLOW.md, CLAUDE.md) — Codex QA was waived by David on merge; retrospective review optional at Codex discretion
 - Continue TASK-0001 remediation review once DECISION-0011 is resolved
 
 **Claude:**  
 - No approved execution work currently unblocked
-- Monitor PR for Codex QA feedback and respond per charter §20.5
 
 ---
 
 ## Context Notes
 
 - TASK-0001 is in remediation after Codex QA. No migration may be applied without Codex QA + David approval. Read issue #1 and DECISION-0011 before any work on TASK-0001.
-- The AI kit improvements consolidation (this session) is documentation/governance work. All changes are in `/docs/team_charter/` and `/docs/tasks/TASK_TEMPLATE.md`. No code, migrations, or production changes were made.
+- AI-KIT-001 is Done. PR #18 merged to main (squash SHA `680a02f85c4a4376866a69d5dc2192a27482dfbc`). Codex QA was waived by David; waiver documented in PR #18 comment before merge. Retrospective Codex review is optional.
+- All changes are in `/docs/team_charter/`, `/docs/tasks/TASK_TEMPLATE.md`, and `/CLAUDE.md`. No code, migrations, or production changes were made.
 - Amendment files V1.4–V1.11 have been superseded and archived to `/docs/team_charter/archived/`.
