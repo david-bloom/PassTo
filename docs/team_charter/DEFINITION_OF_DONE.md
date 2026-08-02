@@ -101,7 +101,7 @@ If a backend response controls frontend routing, user eligibility, entitlement s
 
 Backend QA passed + frontend implementation deferred does not satisfy Done. Frontend implementation after backend QA must trigger re-QA of the integrated contract flow.
 
-Source: `/docs/team_charter/TEAM_CHARTER_V1_10_AMENDMENT.md`.
+Source: `/docs/team_charter/TEAM_CHARTER.md` §21.2.
 
 Use status:
 
