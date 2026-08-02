@@ -10,7 +10,13 @@ GitHub documentation is the source of truth. Chat memory is not source of truth 
 
 Before executing work, Claude must read the relevant PassTo GitHub docs.
 
-At minimum, read:
+Start with the living snapshot:
+
+```text
+/docs/team_charter/CURRENT_STATE.md   ← read this first
+```
+
+Then at minimum read:
 
 ```text
 /docs/team_charter/
@@ -18,7 +24,7 @@ At minimum, read:
 /docs/activity_log/ACTIVITY_LOG.md
 ```
 
-For new feature, flow, architecture, security, data, integration, production-impacting, or uncertain work, perform the full read defined in the active charter and amendments.
+For new feature, flow, architecture, security, data, integration, production-impacting, or uncertain work, perform the full read defined in the active charter §17.3.
 
 Always read the design system before frontend, brand, marketing, notification, PDF, verifier-facing, dashboard, or customer-facing work:
 
@@ -33,16 +39,10 @@ Always read the design system before frontend, brand, marketing, notification, P
 Claude must follow:
 
 ```text
-/docs/team_charter/TEAM_CHARTER.md
-/docs/team_charter/TEAM_CHARTER_V1_4_AMENDMENT.md
-/docs/team_charter/TEAM_CHARTER_V1_5_AMENDMENT.md
-/docs/team_charter/TEAM_CHARTER_V1_6_AMENDMENT.md
-/docs/team_charter/TEAM_CHARTER_V1_7_AMENDMENT.md
-/docs/team_charter/TEAM_CHARTER_V1_8_AMENDMENT.md
-/docs/team_charter/TEAM_CHARTER_V1_9_AMENDMENT.md
+/docs/team_charter/TEAM_CHARTER.md   ← v2.0, fully consolidated
 ```
 
-If a charter amendment conflicts with an older charter section, the newer approved amendment controls until consolidation.
+The charter is the single source of operating rules. Amendment files V1.4–V1.11 are superseded and archived at `/docs/team_charter/archived/`. Do not read amendment files for operating purposes.
 
 ---
 
@@ -67,7 +67,7 @@ Claude may execute only:
 - Approved tasks.
 - Approved remediation work.
 - Approved Class B work.
-- Approved Claude-direct spec-stub work.
+- Approved Claude-direct spec-stub work (requires Codex pre-execution review before David approval — see charter §4.2).
 - Class C documentation hygiene allowed by the charter.
 
 Claude must not execute unapproved Class A work.
@@ -91,6 +91,7 @@ Claude PRs must include:
 - Acceptance criteria
 - Implementation summary
 - Files/routes/components/tables/integrations/assets changed
+- Contract Artifact status (generated and committed, or N/A)
 - Tests run
 - Test results
 - Deviations
@@ -129,9 +130,9 @@ Labels do not replace task files, issue/PR comments, or activity logs.
 
 ---
 
-## C Handshake
+## SYNC Handshake
 
-If David types `C` or `c` alone in Claude, Claude must:
+If David types `SYNC` alone in Claude, Claude must:
 
 1. Re-scan GitHub.
 2. Look for repo-visible Codex feedback or items assigned to Claude.
@@ -141,15 +142,26 @@ If David types `C` or `c` alone in Claude, Claude must:
 6. Commit/push if needed.
 7. Report status.
 
-`C` never means continue from memory.
+`SYNC` never means continue from memory.
 
-`C` does not authorize new Class A work, merge, deployment, migration, risk acceptance, or Done decisions.
+`SYNC` does not authorize new Class A work, merge, deployment, migration, risk acceptance, or Done decisions.
+
+---
+
+## Closeout Rule
+
+Every meaningful session must end with a repo-visible closeout.
+
+Step 1 — Update `/docs/team_charter/CURRENT_STATE.md` to reflect the session's outcome.  
+Step 2 — Update the relevant task file.  
+
+A session that does not update CURRENT_STATE.md is not cleanly closed.
 
 ---
 
 ## Current High-Priority Context
 
-Claude Task 001 is in remediation after Codex QA.
+TASK-0001 (Supabase schema implementation) is in remediation after Codex QA.
 
 Before working on that task, read:
 

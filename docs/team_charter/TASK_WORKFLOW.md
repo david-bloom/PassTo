@@ -2,7 +2,7 @@
 
 **Status:** Approved Baseline  
 **Owner:** David  
-**Last Updated:** 2026-05-25  
+**Last Updated:** 2026-08-02  
 **Canonical Folder:** `/docs/team_charter/`  
 
 ---
@@ -31,8 +31,10 @@ The standard PassTo task flow is:
 2. Codex writes the task spec.
 3. David approves the task spec.
 4. Claude executes the approved scope.
+   - If the task has `Contract Artifact: Required`, generate and commit the Supabase TypeScript types before any frontend work begins.
 5. Claude documents the result.
 6. Codex performs QA / architectural review.
+   - Setting `status: ready-for-codex-qa` is the standing trigger for Codex QA on Class A and Class B work.
 7. Claude remediates if needed.
 8. David reviews against acceptance criteria.
 9. Task closes.
@@ -165,15 +167,19 @@ Class C cannot modify code, product behavior, architecture, security, data, inte
 
 When David assigns a task directly to Claude and no Codex-authored spec exists, Claude must not begin execution immediately.
 
-Claude must first draft a spec stub using the standard task metadata format.
+Claude must first draft a spec stub using the standard task metadata format, then submit it for Codex pre-execution review before it goes to David for approval.
 
-The task status must be:
+The task status flow is:
 
 ```text
+Spec Drafted — Awaiting Codex Pre-Execution Review
+  → (Codex reviews, applies adversarial defect-class checklist per charter §4.2)
 Spec Drafted — Awaiting David Approval
+  → (David approves)
+Approved for Execution
 ```
 
-David approval of a Claude-drafted spec stub authorizes Claude execution.
+David approval of a Claude-drafted spec stub that has passed Codex pre-execution review authorizes Claude execution. David approval alone — without Codex pre-execution review — does not authorize execution.
 
 Codex reviews the implementation during QA as normal.
 
@@ -230,6 +236,10 @@ When Claude remediates:
 ## Closeout
 
 Every meaningful work session must end with a repo-visible closeout when work occurred, decisions were made, risks were identified, task status changed, or future context matters.
+
+**Step 1 — Update `/docs/team_charter/CURRENT_STATE.md`** to reflect the session's outcome. This is the first closeout step. A session that skips this step is not cleanly closed.
+
+**Step 2 — Update the task file** under the appropriate session closeout section.
 
 Closeout must identify:
 

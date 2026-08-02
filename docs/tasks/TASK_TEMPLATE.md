@@ -36,6 +36,19 @@ Describe what must not be changed or implemented as part of this task.
 
 - None / TBD
 
+## Contract Artifact
+
+Contract Artifact: Required — `[path, e.g. src/integrations/supabase/types.ts]` / Not Required
+
+If Required: the Supabase-generated TypeScript types must be committed before any Lovable or frontend work begins.
+
+```bash
+supabase gen types typescript --project-id [ref] > [contract-artifact-path]
+```
+
+- [ ] Contract artifact generated and committed before frontend work
+- [ ] Frontend code references committed types (not ad hoc PostgREST queries)
+
 ## Security/RLS Impact
 
 Security Impact: None / Low / Medium / High
@@ -67,6 +80,7 @@ At minimum, identify:
 - Error/failure cases
 - Whether automated tests are required
 - Security/RLS/data/integration/design-system checks, if relevant
+- Whether a contract integration test is required (see charter §21.2)
 
 ## David Approval Request
 
@@ -82,6 +96,27 @@ At minimum, identify:
 
 **David Decision:** Pending  
 **Date:** YYYY-MM-DD
+
+---
+
+## Codex Pre-Execution Review
+
+*(For Claude-authored spec stubs only — see charter §4.2)*
+
+**Review Verdict:** Approved for David Review / Returned to Claude / Escalate to David
+
+**Defect Classes Checked:**
+
+- [ ] Self-serving acceptance criteria — no issue found / issue: [describe]
+- [ ] Convenient scope gaps — no issue found / issue: [describe]
+- [ ] Missing security/RLS requirements — no issue found / issue: [describe]
+- [ ] Optimistic integration assumptions — no issue found / issue: [describe]
+- [ ] Incomplete error handling — no issue found / issue: [describe]
+- [ ] Design system omissions — no issue found / issue: [describe]
+
+**Notes:**
+
+---
 
 ## Claude Implementation Notes
 
